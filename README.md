@@ -87,7 +87,10 @@ machine-specific tweaks:
 - `*.$HOSTNAME` — **host-specific**. The installer copies in only the file matching
   this machine's `$HOSTNAME` (e.g. `~/.bash_aliases.xsjvivekag50x`) and skips other
   hosts' files, so the private repo can track per-machine settings for many hosts
-  without them conflicting. Put machine-specific tweaks here.
+  without them conflicting. Put machine-specific tweaks here. Non-interactive
+  shells return before the late source above, so `.bashrc` also sources
+  `~/.bashrc.$HOSTNAME` once, just before that return. Interactive shells still
+  source it only at the bottom.
 
 (`.ssh/config` has no `$HOSTNAME` variant — ssh's `Include` can't expand it, so
 per-host ssh tweaks go in `~/.ssh/config.private`.)

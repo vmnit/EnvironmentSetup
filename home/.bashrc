@@ -17,6 +17,17 @@ if [ -f "$HOME/.cursor/mcp.json.template" ]; then
     fi
 fi
 
+# The host overlay is sourced again after the interactivity guard. Non-interactive
+# shells (Cursor's remote server, gh, curl) return there, so source it once here
+# when this shell will not reach the later hook. Interactive shells skip this and
+# get the single late source, so host PATH prepends are not applied twice.
+_dot_host=${HOSTNAME:-$(hostname 2>/dev/null)}; _dot_host=${_dot_host%%.*}
+case $- in
+    *i*) ;;
+    *) [ -f "$HOME/.bashrc.$_dot_host" ] && . "$HOME/.bashrc.$_dot_host" ;;
+esac
+unset _dot_host
+
 # If not running interactively, don't do anything
 case $- in
     *i*) ;;
@@ -205,3 +216,6 @@ _dot_host=${HOSTNAME:-$(hostname 2>/dev/null)}; _dot_host=${_dot_host%%.*}
 [ -f ~/.bashrc.private ]            && . ~/.bashrc.private
 [ -f "$HOME/.bashrc.$_dot_host" ]   && . "$HOME/.bashrc.$_dot_host"
 unset _dot_host
+
+# ~/.local/bin holds user-installed CLIs (Claude Code).
+export PATH="$HOME/.local/bin:$PATH"
