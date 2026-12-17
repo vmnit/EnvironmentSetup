@@ -81,7 +81,7 @@ machine-specific tweaks:
 | `.bash_aliases` | `~/.bash_aliases.private`, `~/.bash_aliases.$HOSTNAME` |
 | `.bash_funcs` | `~/.bash_funcs.private`, `~/.bash_funcs.$HOSTNAME` |
 | `.vimrc` | `~/.vimrc.private`, `~/.vimrc.$HOSTNAME` |
-| `.ssh/config` | `Include ~/.ssh/config.private` |
+| `.ssh/config` | `Include ~/.ssh/config.host.%L`, `Include ~/.ssh/config.private` |
 
 - `*.private` — applies on **every** host (do not hand-edit).
 - `*.$HOSTNAME` — **host-specific**. The installer copies in only the file matching
@@ -92,8 +92,9 @@ machine-specific tweaks:
   `~/.bashrc.$HOSTNAME` once, just before that return. Interactive shells still
   source it only at the bottom.
 
-(`.ssh/config` has no `$HOSTNAME` variant — ssh's `Include` can't expand it, so
-per-host ssh tweaks go in `~/.ssh/config.private`.)
+(`.ssh/config` uses `%L`, not `$HOSTNAME`, because ssh's `Include` expands
+tokens but not shell variables. `config.host.%L` is the per-host file, so its
+name carries the short hostname and the tracked file is `config.host.<short>`.)
 
 The `$HOSTNAME` in an overlay name is always the **short** hostname (`hostname -s`);
 the rc files strip any domain before looking the file up, so an FQDN `$HOSTNAME`

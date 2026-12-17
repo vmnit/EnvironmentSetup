@@ -14,7 +14,7 @@
 #
 # Extend DOTFILES_HOST_STEMS (space-separated) to add more overlay families.
 
-DOTFILES_HOST_STEMS=${DOTFILES_HOST_STEMS:-".bashrc .bash_aliases .bash_funcs .vimrc .tmux.conf"}
+DOTFILES_HOST_STEMS=${DOTFILES_HOST_STEMS:-".bashrc .bash_aliases .bash_funcs .vimrc .tmux.conf config.host"}
 
 # dotfiles_is_foreign_host_overlay REL
 #   returns 0 (true)  -> REL is another host's overlay; caller should SKIP it
